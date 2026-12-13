@@ -11,7 +11,8 @@ logistic hazard, implemented from scratch in NumPy.
 ## Quick start (sample data, about 5 minutes)
 
 ```bash
-git clone <this repo> && cd <repo folder>
+git clone https://github.com/aarjayy24/cse881-late-delivery-prediction.git
+cd cse881-late-delivery-prediction
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
