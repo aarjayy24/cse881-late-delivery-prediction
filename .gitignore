@@ -1,0 +1,27 @@
+# environment and system files
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# full data (downloaded / built by the scripts and the preprocessing notebook); only data/sample/ is in the repo
+data/raw/
+data/external/
+data/processed/
+
+# outputs of a run on the sample
+outputs_sample/
+
+# course documents, drafts and backups (not part of the code)
+*.pdf
+*.docx
+*.zip
+final_report/
+intermediate_report/
+proposal_v2/
+slides/
+notebooks/01_data_overview.ipynb
+notebooks/02_intermediate_report.ipynb
+notebooks/03_data_preprocessing.ipynb
+notebooks/CSE881_Project_S2.ipynb
+notebooks/*backup*.ipynb
