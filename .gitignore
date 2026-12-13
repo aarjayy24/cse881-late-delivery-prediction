@@ -25,3 +25,6 @@ notebooks/02_intermediate_report.ipynb
 notebooks/03_data_preprocessing.ipynb
 notebooks/CSE881_Project_S2.ipynb
 notebooks/*backup*.ipynb
+
+# data collection scripts (kept locally, not in the repo)
+scripts/

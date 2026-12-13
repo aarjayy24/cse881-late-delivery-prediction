@@ -35,7 +35,6 @@ The notebook saved in the repo shows the outputs of the run on the **full** data
 | `notebooks/04_models.ipynb` | All models and results: baselines, our survival model, evaluation, LPI check (saved with full-data outputs) |
 | `notebooks/CSE881_Project_S2_v2.ipynb` | Preprocessing: label, cleaning, leakage removal, joins, features, time split → `data/processed/lines_clean.parquet` |
 | `data/sample/` | 20% sample of the cleaned data, enough to run the modelling notebook |
-| `scripts/collect_*.py` | Data collection: GHSC-PSM deliveries, country details, LPI, weather (Open-Meteo), health indicators |
 | `prototype/` | Streamlit dashboard (`app.py`) and the trained model and rows it needs (`model/`, `data/`) |
 | `figures/` | Figures used in the report and slides |
 
@@ -50,15 +49,11 @@ P(late) live, so the what-if controls (mode, fulfilment, days to deadline) re-sc
 
 ## Full reproduction
 
-```bash
-# 1. download the data (GHSC-PSM from the Internet Archive, World Bank, Open-Meteo)
-python scripts/collect_ghsc.py
-python scripts/collect_countries.py
-python scripts/collect_lpi.py
-python scripts/collect_weather.py      # slow: the weather API is rate-limited
-python scripts/collect_health.py
+The full data is not in the repo. The preprocessing notebook expects the raw downloads from the sources listed below in
+`data/raw/` and `data/external/`; it builds `data/processed/lines_clean.parquet`, and then the models notebook runs on
+the full data.
 
-# 2. preprocessing, then models (run all cells, in this order)
+```bash
 cd notebooks
 jupyter nbconvert --to notebook --execute --inplace CSE881_Project_S2_v2.ipynb
 jupyter nbconvert --to notebook --execute --inplace 04_models.ipynb   # about an hour
