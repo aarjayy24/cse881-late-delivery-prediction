@@ -135,7 +135,7 @@ with tab_rank:
                          "Product": ranked["product_name"].str.slice(0, 55), "Line": ranked["ropoline"]})
     st.dataframe(show.head(500).style.format({"P(late)": "{:.0%}"}).background_gradient(subset=["P(late)"], cmap="Oranges",
                                                                                          vmin=0, vmax=1),
-                 use_container_width=True, hide_index=True)
+                 width="stretch", hide_index=True)
     st.caption("Sorted by risk. 'Actually late' is the real outcome, shown so the ranking can be checked.")
 
 # ---------------------------------------------------------------- tab 2: one line
@@ -196,9 +196,9 @@ with tab_line:
 with tab_model:
     st.markdown("Test set 2022–2023, all five steps pooled (37,622 line × step rows, 28.4% late).")
     overall = pd.read_csv(HERE / "data" / "results_overall.csv", index_col=0).sort_values("AUC", ascending=False)
-    st.dataframe(overall.style.format({"AUC": "{:.3f}", "AP": "{:.3f}", "Brier": "{:.3f}"}), use_container_width=True)
+    st.dataframe(overall.style.format({"AUC": "{:.3f}", "AP": "{:.3f}", "Brier": "{:.3f}"}), width="stretch")
     by_stage = pd.read_csv(HERE / "data" / "results_auc_by_stage.csv", index_col=0)
     st.markdown("**Test AUC at each step**")
     st.line_chart(by_stage.T, y_label="AUC", height=320)
     st.markdown("**LPI leakage check** (adding the Logistics Performance Index back)")
-    st.dataframe(pd.read_csv(HERE / "data" / "results_lpi_check.csv", index_col=0).round(3), use_container_width=True)
+    st.dataframe(pd.read_csv(HERE / "data" / "results_lpi_check.csv", index_col=0).round(3), width="stretch")
