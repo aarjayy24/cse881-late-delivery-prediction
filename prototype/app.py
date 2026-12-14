@@ -199,6 +199,24 @@ with tab_model:
     st.dataframe(overall.style.format({"AUC": "{:.3f}", "AP": "{:.3f}", "Brier": "{:.3f}"}), width="stretch")
     by_stage = pd.read_csv(HERE / "data" / "results_auc_by_stage.csv", index_col=0)
     st.markdown("**Test AUC at each step**")
-    st.line_chart(by_stage.T, y_label="AUC", height=320)
+    # drawn with matplotlib so the steps stay in order (st.line_chart sorts text labels alphabetically)
+    steps = [STAGES[s] for s in STAGES]
+    style = {"Historical late rate": ("gray", "o--"), "Logistic regression": ("tab:blue", "o-"),
+             "Decision tree": ("tab:brown", "s-"), "Random forest": ("tab:green", "^-"), "XGBoost": ("tab:orange", "D-"),
+             "Survival (LR hazard)": ("tab:purple", "o-"), "Survival (XGBoost hazard)": ("tab:red", "*-")}
+    fig, ax = plt.subplots(figsize=(9, 4))
+    for name, row in by_stage[steps].iterrows():
+        color, ls = style.get(name, ("black", "o-"))
+        ours = name == "Survival (LR hazard)"
+        ax.plot(range(len(steps)), row.values, ls, color=color, lw=2.6 if ours else 1.4, ms=6,
+                label=f"{name} (ours)" if ours else name)
+    ax.set_xticks(range(len(steps)), [f"{s} · {n}" for s, n in enumerate(steps)])
+    ax.set_ylabel("test AUC"); ax.set_ylim(0.5, 0.85); ax.grid(alpha=0.3)
+    ax.legend(fontsize=8, loc="upper left", ncol=2)
+    st.pyplot(fig)
+    st.caption("At order entry and USAID approval the 12-month historical late rate is as good as any model. "
+               "From PO release on, the models that use the time left pull ahead.")
     st.markdown("**LPI leakage check** (adding the Logistics Performance Index back)")
-    st.dataframe(pd.read_csv(HERE / "data" / "results_lpi_check.csv", index_col=0).round(3), width="stretch")
+    lpi = pd.read_csv(HERE / "data" / "results_lpi_check.csv", index_col=0)
+    st.dataframe(lpi.style.format({lpi.columns[0]: "{:.3f}", lpi.columns[1]: "{:.3f}", lpi.columns[2]: "{:+.3f}"}),
+                 width="stretch")
