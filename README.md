@@ -8,6 +8,8 @@ original agreed delivery date. A prediction is made at five steps of each order 
 goods available, pick-up) using only what is known at that step. Our main model is a discrete-time survival model with a
 logistic hazard, implemented from scratch in NumPy.
 
+**Live dashboard:** https://cse881-late-delivery.streamlit.app
+
 ## Quick start (sample data, about 5 minutes)
 
 ```bash
@@ -39,6 +41,10 @@ The notebook saved in the repo shows the outputs of the run on the **full** data
 | `figures/` | Figures used in the report and slides |
 
 ## Dashboard
+
+**Live app:** https://cse881-late-delivery.streamlit.app
+
+To run it locally:
 
 ```bash
 streamlit run prototype/app.py
